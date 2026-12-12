@@ -46,9 +46,7 @@ st.set_page_config(page_title="YouTube Video Summarizer")
 st.title("YouTube Video Summarizer")
 
 st.sidebar.header("Configuration")
-api_key = st.sidebar.text_input("Enter your Groq API key", type="password").strip()
-st.sidebar.markdown("[Get a free key](https://console.groq.com/keys)")
-
+api_key = st.secrets.get("GROQ_API_KEY", "")
 # Streamlit reruns the script on every click, so we save data here
 if "transcript" not in st.session_state:
     st.session_state.transcript = ""
